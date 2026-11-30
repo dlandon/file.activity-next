@@ -6,6 +6,10 @@ The activity viewer supports filtering by multiple search terms, wildcard matchi
 
 For support, feature requests, and discussions, please use the Discussions tab.
 
+## About This Project
+
+The Next series of this plugin is actively maintained by the original author and continues development of the project with ongoing fixes, improvements, and enhancements.
+
 ## Support ongoing maintenance
 
 If you rely on this plugin, a voluntary donation helps fund the time I spend investigating bug reports, testing fixes, and keeping the plugin compatible with new Unraid releases.
