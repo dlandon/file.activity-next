@@ -3,13 +3,13 @@
 <!ENTITY name		"file.activity-next">
 <!ENTITY plugin		"file.activity">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.11.24">
+<!ENTITY version	"2026.12.16">
 <!ENTITY launch		"Tools/FileActivity">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/&name;/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/&name;/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/&name;/discussions">
-<!ENTITY MD5		"d5f1023998099014e4b91bb79212441c">
+<!ENTITY MD5		"6ee8f366179efacc43fdaf90547d80a5">
 ]>
 
 <PLUGIN	name="&plugin;"
@@ -24,6 +24,19 @@
 <CHANGES>
 ##&name;
 ###&version;
+- Fix: Honor an empty Exclude Shares selection instead of automatically excluding appdata. Retain appdata as the default when no exclusion setting exists.
+- Fix: Preserve saved exclusions for temporarily unavailable shares when applying settings.
+- Fix: Remove duplicate exclusion warning element ID.
+- Fix: Use parse_plugin_cfg() to load default settings on a fresh installation.
+- Fix: Properly escape filenames containing HTML special characters when displaying activity logs.
+- Add: Automatically update File Activity status across all tabs, including when inotify watches are being established.
+- Add: Automatically update the Start/Stop button and filter controls when the service or logging state changes.
+- Add: Display a warning when no shares are excluded to alert users to potentially excessive logging.
+- Add: Refresh button to the Settings page.
+- Improve: Consolidate log reading and filtering so both activity tabs share the same filtered log data, reducing duplicate processing.
+- Improve: Update Help text across all tabs to clarify monitoring options, share exclusions, watch setup status, log filtering, retention, and manual refresh behavior. Match the Clear Filter icon in Help to the red icon in the UI.
+
+###2026.11.24
 - Fix: Suppress routine inotify watch messages while preserving watch setup status and errors.
 - Fix: Prevent File Activity from starting before the array is ready during boot. Retain automatic restart after plugin updates when the array is running.
 - Fix: Skip excluded share directories during recursive watch setup to reduce startup time and disk I/O.
@@ -245,21 +258,6 @@ if ! tar -xf "/boot/config/plugins/&plugin;/&name;-&version;.tgz" -C /usr/local/
 	echo "ERROR: Unable to extract &name; bundle. Installation aborted."
 	exit 1
 fi
-</INLINE>
-</FILE>
-
-<FILE Name="/boot/config/plugins/&plugin;/&plugin;.cfg">
-<INLINE>
-<![CDATA[
-SERVICE="disable"
-INCLUDE_SSD="no"
-INCLUDE_UD="no"
-INCLUDE_CACHE="no"
-DISPLAY_EVENTS=""
-OPEN_FILE_EVENTS=""
-MAX_LINES=""
-EXCLUDE_SHARES="appdata,docker,domains,syslogs,system"
-]]>
 </INLINE>
 </FILE>
 

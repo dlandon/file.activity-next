@@ -4,6 +4,18 @@ The **Next** series continues development of the plugin by the original author a
 
 Development of the plugin will continue with ongoing fixes, enhancements, and maintenance improvements.
 
+## 2026.12.16
+
+### Fixes and Improvements
+
+- Automatically update service status, inotify watch setup progress, and controls across all tabs.
+- Improve share exclusion handling, preserve unavailable share exclusions, and warn when no shares are excluded.
+- Correct default settings initialization on fresh installations.
+- Improve activity log filtering and reduce duplicate processing.
+- Correct the display of filenames containing HTML special characters.
+- Add a Refresh button to the Settings page.
+- Update Help text and improve UI consistency across all tabs.
+
 ## 2026.11.24
 
 ### Fixes
