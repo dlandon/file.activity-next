@@ -3,13 +3,13 @@
 <!ENTITY name		"file.activity-next">
 <!ENTITY plugin		"file.activity">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.12.16">
+<!ENTITY version	"2026.12.26">
 <!ENTITY launch		"Tools/FileActivity">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/&name;/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/&name;/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/&name;/discussions">
-<!ENTITY MD5		"6ee8f366179efacc43fdaf90547d80a5">
+<!ENTITY MD5		"63076a8348edb7d3d16d1d8270c62080">
 ]>
 
 <PLUGIN	name="&plugin;"
@@ -24,6 +24,25 @@
 <CHANGES>
 ##&name;
 ###&version;
+- Fix: Prevent pressing Enter in Settings input fields from inadvertently restoring defaults.
+- Fix: Restore activity log downloads on Unraid versions with restricted WebGUI download permissions.
+- Fix: Prevent filenames containing event keywords from being incorrectly classified or ignored.
+- Fix: Correct Recycle Bin event detection for similarly named directories.
+- Fix: Prevent cleared log entries from reappearing during log trimming.
+- Fix: Prevent pending reloads from waiting indefinitely when the reload timestamp is removed.
+- Fix: Disable Start/Stop during inotify watch setup to prevent overlapping service operations.
+- Improve: Display "Downloading..." and temporarily disable the Download button while downloading the activity log.
+- Improve: Report activity log download failures.
+- Improve: Validate process ownership before signaling or terminating inotify processes.
+- Improve: Strengthen startup, shutdown, and automatic recovery handling.
+- Improve: Detect and report PID file, locking, and log processing failures.
+- Improve: Clean up orphaned inotify processes and temporary log files.
+- Improve: Standardize script indentation and comments.
+- Improve: Centralize Start/Stop button state management while preserving pending settings dependencies.
+- Improve: Automatically restore Start/Stop availability when watch setup completes.
+- Improve: Update Help to explain temporary Start/Stop restrictions.
+
+###2026.12.16
 - Fix: Honor an empty Exclude Shares selection instead of automatically excluding appdata. Retain appdata as the default when no exclusion setting exists.
 - Fix: Preserve saved exclusions for temporarily unavailable shares when applying settings.
 - Fix: Remove duplicate exclusion warning element ID.

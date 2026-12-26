@@ -4,6 +4,31 @@ The **Next** series continues development of the plugin by the original author a
 
 Development of the plugin will continue with ongoing fixes, enhancements, and maintenance improvements.
 
+## 2026.12.26
+
+### Fixes
+
+- Prevent pressing Enter in Settings from inadvertently restoring defaults.
+- Restore activity log downloads on Unraid versions with restricted WebGUI download permissions.
+- Correct activity event classification for filenames containing event keywords.
+- Correct Recycle Bin event detection for similarly named directories.
+- Prevent cleared log entries from reappearing during log trimming.
+- Prevent pending reloads from waiting indefinitely when the reload timestamp is removed.
+- Prevent overlapping service operations during inotify watch setup.
+
+### Improvements
+
+- Display download progress and report activity log download failures.
+- Temporarily disable Start/Stop controls during watch setup and automatically restore them when setup completes.
+- Improve service startup, shutdown, and automatic recovery.
+- Validate process ownership before signaling or terminating inotify processes.
+- Improve error detection and reporting for PID files, locking, and log processing.
+- Clean up orphaned inotify processes and temporary log files.
+- Simplify Start/Stop button state management while preserving settings dependencies.
+- Standardize script formatting and comments.
+- Update Help to explain temporary Start/Stop restrictions.
+
+
 ## 2026.12.16
 
 ### Fixes and Improvements
